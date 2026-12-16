@@ -3,8 +3,14 @@ name: Prepare PR for release
 on:
   create
 
+permissions:
+  contents: read
+
 jobs:
   prepare_release_pr:
+    permissions:
+      contents: write
+      pull-requests: write
     if: ${{ contains(github.ref, 'refs/heads/release/') }}
     runs-on: ubuntu-latest
     steps:
